@@ -27,7 +27,7 @@ public final class HatCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("hat")
-                .requires(source -> CommandHelper.canUseCommand(source, CarpetINFSettings.commandHat))
+                .requires(CommandHelper.commandPermission(() -> CarpetINFSettings.commandHat))
                 .executes(context -> hatPlayer(context.getSource().getPlayer())));
     }
 

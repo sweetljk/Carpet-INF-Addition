@@ -6,3 +6,5 @@ out/
 run/
 .claude/
 logs/
+build-local.bat
+/Carpet-INF-Addition-*.jar

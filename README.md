@@ -1,145 +1,42 @@
-# Carpet-INF-Addition
+# Carpet-INF-Addition 0.3.0 · Minecraft 26.4
 
-A small Fabric Carpet extension for INF Server.
+Carpet-INF-Addition 是 INF Server 使用的 Fabric Carpet 附属模组。26.4 版沿用 26.3 的命令、规则和默认权限，用 Carpet 的 `CommandHelper.commandPermission` 注册命令。
 
-Carpet-INF-Addition adds several lightweight commands and gameplay utilities to a Minecraft server running Fabric and Carpet.
+## 安装
 
-## Features
+在 Minecraft **26.4** 实例或服务器的 `mods` 目录放入 `Carpet-INF-Addition-0.3.0-mc26.4.jar`，同一目录只保留一个版本。带 `-sources` 的文件用于阅读源码。
 
-### Player Size
+本版使用 Java 25、Fabric Loader 0.20.1、[Fabric API 0.169.4+26.4](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.169.4%2B26.4/) 和 Carpet 26.4+v261209 构建和测试。Carpet 与 Fabric API 单独安装。
 
-Change the size of the player with simple commands.
+## 命令与规则
 
-| Command          | Description                     |
-| ---------------- | ------------------------------- |
-| `/big`           | Increase player size            |
-| `/big pro`       | Further increase player size    |
-| `/big pro max`   | Maximum large size              |
-| `/small`         | Decrease player size            |
-| `/small pro`     | Further decrease player size    |
-| `/small pro max` | Minimum small size              |
-| `/normal`        | Restore normal `1×` player size |
+| Carpet 规则 | 默认值 | 用途 |
+| --- | --- | --- |
+| `commandHat` | `ops` | 允许使用 `/hat` |
+| `commandSit` | `ops` | 允许使用 `/sit` |
+| `commandScale` | `ops` | 允许使用 `/big`、`/small`、`/normal` |
+| `visibleSpectators` | `false` | 开启后，普通玩家也能看到旁观者的头部 |
 
-### Hat
+例如，管理员执行 `/carpet commandSit true` 可允许所有玩家坐下，执行 `/carpet commandSit ops` 可恢复默认权限。执行 `/carpet visibleSpectators true` 后，已经在旁观模式的玩家无需移动即可被看到。
 
-```text
-/hat
-```
+- `/hat` 将一件主手物品戴在头上。生存模式下，原头饰会退回背包，背包没有空位时会掉落。旁观者无法换帽，绑定诅咒、不死图腾和装有物品的潜影盒限制保持不变。
+- `/sit` 让站在地面上的玩家坐下。按潜行键离座时，临时盔甲架会被清理。
 
-Use the currently held item as a hat.
+| 放大 | 倍率 | 缩小 | 倍率 |
+| --- | --- | --- | --- |
+| `/big` | 1.5× | `/small` | 0.3× |
+| `/big pro` | 2× | `/small pro` | 0.2× |
+| `/big pro max` | 3× | `/small pro max` | 0.1× |
 
-### Sit
+执行 `/normal` 恢复到 1×。
 
-```text
-/sit
-```
+## 构建与测试
 
-Allows players to sit.
+使用 JDK 25、Gradle Wrapper 9.8.0 和 Loom 1.19.7，参考 [Fabric 26.4 开发说明](https://fabricmc.net/2026/12/08/264.html)。本工程在 `libs` 中提供编译、测试用的 `fabric-carpet-26.4+v261209.jar`，构建不会把它嵌入成品。
 
-### Visible Spectators
+在项目根目录运行 `gradlew.bat clean build`，Linux 或 macOS 下运行 `./gradlew clean build`。如果 Gradle 缓存中缺少原生库，可以通过 `-PminecraftLibraries=<路径>` 指定本机 Minecraft 的 `libraries` 目录。
 
-Provides a Carpet rule for controlling spectator visibility. When enabled, spectators are visible
-to other players as floating heads (their body is hidden, as in vanilla spectator rendering).
-
-```text
-/carpet visibleSpectators true
-```
-
-## Carpet Rules
-
-The mod currently provides the following rules:
-
-| Rule                | Default | Description                   |
-| ------------------- | ------- | ----------------------------- |
-| `commandHat`        | `ops`   | Permission level for `/hat`   |
-| `commandSit`        | `ops`   | Permission level for `/sit`   |
-| `visibleSpectators` | `false` | Controls spectator visibility |
-
-## Requirements
-
-* Minecraft **26.3**
-* Fabric Loader **0.19.5 or newer**
-* Fabric API **0.166.2+26.3 or newer**
-* Carpet **26.3 or newer**
-* Java **25 or newer**
-
-## Installation
-
-1. Install Fabric Loader for Minecraft 26.3.
-2. Install Fabric API.
-3. Install Carpet.
-4. Download the latest `Carpet-INF-Addition` release.
-5. Put the `.jar` file into the server's `mods` directory.
-6. Start the server.
-
-## Commands
-
-### Player Size
-
-Normal:
-
-```text
-/normal
-```
-
-Large:
-
-```text
-/big
-/big pro
-/big pro max
-```
-
-Small:
-
-```text
-/small
-/small pro
-/small pro max
-```
-
-The `/normal` command restores the player's normal `1×` size.
-
-### Hat
-
-```text
-/hat
-```
-
-### Sit
-
-```text
-/sit
-```
-
-## Building From Source
-
-Clone the repository:
-
-```bash
-git clone https://github.com/sweetljk/Carpet-INF-Addition.git
-cd Carpet-INF-Addition
-```
-
-Build the mod:
-
-### Windows
-
-```bat
-gradlew.bat build
-```
-
-### Linux / macOS
-
-```bash
-./gradlew build
-```
-
-The built JAR will be located in:
-
-```text
-build/libs/
-```
+`build` 会运行 `src/gametest` 中的五项 [Fabric GameTest](https://docs.fabricmc.net/develop/automatic-testing)，覆盖缩放权限和倍率、换帽、满背包掉落、坐下与离座、旁观者追踪。测试世界位于 `build/run/gameTest`。可运行 `gradlew.bat runGameTest` 单独测试。成品与源码 JAR 位于 `build/libs`。
 
 ## Credits
 

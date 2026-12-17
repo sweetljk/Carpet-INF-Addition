@@ -8,7 +8,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,7 +16,7 @@ public final class SitCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("sit")
-                .requires(source -> CommandHelper.canUseCommand(source, CarpetINFSettings.commandSit))
+                .requires(CommandHelper.commandPermission(() -> CarpetINFSettings.commandSit))
                 .executes(context -> sitPlayer(context.getSource().getPlayer())));
     }
 

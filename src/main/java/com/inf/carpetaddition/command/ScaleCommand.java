@@ -23,11 +23,11 @@ public final class ScaleCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("normal")
-                .requires(source -> CommandHelper.canUseCommand(source, CarpetINFSettings.commandScale))
+                .requires(CommandHelper.commandPermission(() -> CarpetINFSettings.commandScale))
                 .executes(context -> setScale(context.getSource().getPlayer(), 1.0, "normal")));
 
         dispatcher.register(Commands.literal("big")
-                .requires(source -> CommandHelper.canUseCommand(source, CarpetINFSettings.commandScale))
+                .requires(CommandHelper.commandPermission(() -> CarpetINFSettings.commandScale))
                 .executes(context -> setScale(context.getSource().getPlayer(), BIG, "big"))
                 .then(Commands.literal("pro")
                         .executes(context -> setScale(context.getSource().getPlayer(), BIG_PRO, "big pro"))
@@ -35,7 +35,7 @@ public final class ScaleCommand {
                                 .executes(context -> setScale(context.getSource().getPlayer(), BIG_PRO_MAX, "big pro max")))));
 
         dispatcher.register(Commands.literal("small")
-                .requires(source -> CommandHelper.canUseCommand(source, CarpetINFSettings.commandScale))
+                .requires(CommandHelper.commandPermission(() -> CarpetINFSettings.commandScale))
                 .executes(context -> setScale(context.getSource().getPlayer(), SMALL, "small"))
                 .then(Commands.literal("pro")
                         .executes(context -> setScale(context.getSource().getPlayer(), SMALL_PRO, "small pro"))

@@ -6,10 +6,26 @@ plugins {
 group = project.maven_group
 version = project.mod_version
 
-repositories {
-    maven { url = "https://masa.dy.fi/maven" }
-    maven { url = "https://maven.fallenbreath.me/releases" }
-    maven { url = "https://maven.fabricmc.net/" }
+base {
+    archivesName = project.archives_base_name
+}
+
+// Optional offline source for the native libraries needed by Loom's runtime classpath.
+def minecraftLibraries = providers.gradleProperty("minecraftLibraries")
+if (minecraftLibraries.isPresent()) {
+    repositories {
+        def localLibraries = maven {
+            url = uri(minecraftLibraries.get())
+            metadataSources { artifact() }
+        }
+        exclusiveContent {
+            forRepositories(localLibraries)
+            filter {
+                includeGroup("org.lwjgl")
+                includeModule("com.mojang", "jtracy")
+            }
+        }
+    }
 }
 
 dependencies {
@@ -18,22 +34,24 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    compileOnly files("libs/fabric-carpet-26.3+v261008.jar")
+    implementation files("libs/fabric-carpet-${project.carpet_version}.jar")
 }
 
-loom {
-    runs {
-        configureEach {
-            runDir = "run"
-        }
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "carpet_inf_addition_test"
+        enableClientGameTests = false
     }
 }
 
 processResources {
-    inputs.property "version", project.version
+    def metadata = [version: project.version, minecraft_version: project.minecraft_version,
+                    loader_version: project.loader_version]
+    inputs.properties metadata
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand metadata
     }
 }
 
@@ -46,6 +64,10 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
     withSourcesJar()
+}
+
+tasks.withType(Jar).configureEach {
+    archiveVersion = "${project.version}-mc${project.minecraft_version}"
 }
 
 jar {
