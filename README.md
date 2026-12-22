@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sweetljk/Carpet-INF-Addition/releases/download/mc26.4-v0.3.0/Carpet-INF-Addition-0.3.0-mc26.4.jar"><strong>下载 26.4 版 JAR</strong></a> ·
+  <a href="https://github.com/sweetljk/Carpet-INF-Addition/releases/download/mc26.4.1-v0.3.0/Carpet-INF-Addition-0.3.0-mc26.4.1.jar"><strong>下载 26.4.1 版 JAR</strong></a> ·
   <a href="https://github.com/sweetljk/Carpet-INF-Addition/releases">所有版本</a> ·
   <a href="#服主设置">服主设置</a> ·
   <a href="README.en.md">English</a>
@@ -32,7 +32,7 @@
 
 **挑顶帽子。** `/hat` 会把主手中的一件物品戴在头上。右边那位选了 TNT。生存模式下，原来的头饰会放回背包。如果换完仍没有空位，记得在脚边捡起来。
 
-**让旁观者入镜。** 管理员输入 `/carpet visibleSpectators true`，其他玩家就能看到旁观者飘在空中的头部。26.4 版会立即刷新显示，双方都不用移动。
+**让旁观者入镜。** 管理员输入 `/carpet visibleSpectators true`，其他玩家就能看到旁观者飘在空中的头部。切换规则时会立即刷新显示，双方都不用移动。
 
 <details>
 <summary>为什么换不了帽子？</summary>
@@ -45,10 +45,10 @@
 
 ## 安装与版本
 
-本分支适用于 **Minecraft Java 26.4**，已在 Java 25、Fabric Loader 0.20.1、Fabric API 0.169.4+26.4 和 Carpet 26.4+v261209 上测试。[查找其他版本](https://github.com/sweetljk/Carpet-INF-Addition#安装与版本)
+本分支适用于 **Minecraft Java 26.4.1**。测试环境为 Java 25、Fabric Loader 0.20.1、Fabric API 0.170.1+26.4.1 和 [Carpet 26.4.1+v261219](https://github.com/gnembon/fabric-carpet/releases/tag/v26.4.1)。[查找其他版本](https://github.com/sweetljk/Carpet-INF-Addition#安装与版本)
 
 1. 为对应的 Minecraft Java 版安装 [Fabric Loader](https://fabricmc.net/use/)、[Fabric API](https://modrinth.com/mod/fabric-api) 和 [Carpet](https://modrinth.com/mod/carpet)。
-2. 将对应版本的成品 JAR 放入服务器或单人游戏实例的 `mods` 文件夹。同一实例只保留一个版本。
+2. 将 `Carpet-INF-Addition-0.3.0-mc26.4.1.jar` 放入服务器或单人游戏实例的 `mods` 文件夹。同一实例只保留一个版本。
 3. 启动游戏或服务器后，用管理员权限执行 `/carpet list inf`，确认能看到下方四条规则。
 
 ## 服主设置
@@ -76,7 +76,7 @@
 **想让大家随时都能坐下？** 执行 `/carpet setDefault commandSit true`。要移除保存的设置，执行 `/carpet removeDefault commandSit`。
 
 <details>
-<summary><strong>从源码构建 · 26.4</strong></summary>
+<summary><strong>从源码构建 · 26.4.1</strong></summary>
 
 使用 JDK 25、项目自带的 Gradle Wrapper 9.8.0 和 Loom 1.19.7。编译使用的 Carpet 依赖放在 [libs](libs/) 中，游戏里仍需单独安装 Carpet。
 

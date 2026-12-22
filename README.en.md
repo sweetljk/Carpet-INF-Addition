@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sweetljk/Carpet-INF-Addition/releases/download/mc26.4-v0.3.0/Carpet-INF-Addition-0.3.0-mc26.4.jar"><strong>Download the 26.4 JAR</strong></a> ·
+  <a href="https://github.com/sweetljk/Carpet-INF-Addition/releases/download/mc26.4.1-v0.3.0/Carpet-INF-Addition-0.3.0-mc26.4.1.jar"><strong>Download the 26.4.1 JAR</strong></a> ·
   <a href="https://github.com/sweetljk/Carpet-INF-Addition/releases">All versions</a> ·
   <a href="#server-settings">Server settings</a> ·
   <a href="README.md">简体中文</a>
@@ -32,7 +32,7 @@ Commands require operator access by default. [Let everyone join in](#server-sett
 
 **Pick a hat.** Type `/hat` to wear one item from your main hand. The player on the right picked TNT. In Survival, your previous headgear goes back into your inventory. If no slot is free after the swap, look for it on the ground.
 
-**Bring spectators into the shot.** An operator can run `/carpet visibleSpectators true` to show spectators as floating heads. On 26.4, the change takes effect even when everyone stands still.
+**Bring spectators into the shot.** An operator can run `/carpet visibleSpectators true` to show spectators as floating heads. The change takes effect even when everyone stands still.
 
 <details>
 <summary>Why can’t I swap hats?</summary>
@@ -45,10 +45,10 @@ Commands require operator access by default. [Let everyone join in](#server-sett
 
 ## Installation
 
-This branch targets **Minecraft Java 26.4**. Tested with Java 25, Fabric Loader 0.20.1, Fabric API 0.169.4+26.4 and Carpet 26.4+v261209. [Find a different version](https://github.com/sweetljk/Carpet-INF-Addition/blob/main/README.en.md#installation).
+This branch targets **Minecraft Java 26.4.1**. The test environment uses Java 25, Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1 and [Carpet 26.4.1+v261219](https://github.com/gnembon/fabric-carpet/releases/tag/v26.4.1). [Find a different version](https://github.com/sweetljk/Carpet-INF-Addition/blob/main/README.en.md#installation).
 
 1. Install [Fabric Loader](https://fabricmc.net/use/), [Fabric API](https://modrinth.com/mod/fabric-api) and [Carpet](https://modrinth.com/mod/carpet) for your Minecraft Java Edition version.
-2. Add the matching JAR to the `mods` folder of your server or singleplayer instance. Keep only one copy installed.
+2. Add `Carpet-INF-Addition-0.3.0-mc26.4.1.jar` to the `mods` folder of your server or singleplayer instance. Keep only one copy installed.
 3. Start the server or open a world. As an operator, run `/carpet list inf` and check that the four rules below appear.
 
 ## Server settings
@@ -76,7 +76,7 @@ After the photo, set the first three rules back to `ops` and `visibleSpectators`
 **Want everyone to be able to sit after a restart?** Run `/carpet setDefault commandSit true`. To clear the saved setting, run `/carpet removeDefault commandSit`.
 
 <details>
-<summary><strong>Build from source · 26.4</strong></summary>
+<summary><strong>Build from source · 26.4.1</strong></summary>
 
 Use JDK 25 with the included Gradle 9.8.0 wrapper and Loom 1.19.7. The [Carpet dependency](libs/) is available at build time and is installed separately in the game.
 
